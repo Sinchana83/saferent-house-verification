@@ -8,20 +8,31 @@ h1{color:#1b5e20;font-size:50px}
 .box{background:white;padding:30px;border-radius:15px;max-width:500px;margin:auto}
 input{padding:12px;width:80%;font-size:16px}
 button{background:#2e7d32;color:white;padding:12px 20px;border:none;border-radius:8px;margin:5px;cursor:pointer}
+#result{font-size:20px;font-weight:bold;margin-top:20px}
 </style>
 </head>
 <body>
 <div class="box">
 <h1>🏠 SafeRent</h1>
 <h3>Check House Loan Before You Pay Lease Money</h3>
-<p>Enter house number and check if the house has a loan or not.</p>
-<input type="text" placeholder="Enter House Number">
+<p>Try house number 101 or 102</p>
+<input id="house" type="text" placeholder="Enter House Number">
 <br><br>
-<button>Check Loan Status</button>
+<button onclick="checkLoan()">Check Loan Status</button>
+<div id="result"></div>
 <hr>
 <button>Government Login</button>
 <button>Owner Login</button>
 <button>Renter Login</button>
 </div>
+<script>
+function checkLoan(){
+let n=document.getElementById("house").value;
+let r=document.getElementById("result");
+if(n=="101"){r.innerHTML="🔴 Loan: YES - Not Safe for Lease";r.style.color="red";}
+else if(n=="102"){r.innerHTML="🟢 Loan: NO - Safe for Lease";r.style.color="green";}
+else{r.innerHTML="⚠️ House not found";r.style.color="orange";}
+}
+</script>
 </body>
 </html>
